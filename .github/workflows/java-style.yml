@@ -1,0 +1,38 @@
+name: Java style
+
+on:
+  workflow_call:
+    inputs:
+      java-version:
+        type: string
+        default: '21'
+      working-directory:
+        type: string
+        default: '.'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory || '.' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version || '21' }}
+          cache: maven
+      - name: Check formatting and style
+        shell: bash
+        run: |
+          if [[ -f ./mvnw ]]; then
+            mvn_cmd=(bash ./mvnw)
+          else
+            mvn_cmd=(mvn)
+          fi
+          "${mvn_cmd[@]}" -B -ntp spotless:check checkstyle:check exec:exec@check-return-spacing

@@ -1,0 +1,35 @@
+name: Validate style kit
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Source checker regression tests
+        run: python3 tools/test_return_spacing.py
+      - name: Verify formatter idempotence in a temporary copy
+        shell: bash
+        run: |
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          cp -a pom.xml config tools src "$work/"
+          mkdir -p "$work/src/main/java/io/github/justedlev/style/examples"
+          cp examples/*.java "$work/src/main/java/io/github/justedlev/style/examples/"
+          cd "$work"
+          mvn -B -ntp spotless:apply
+          cp -a src first-pass
+          mvn -B -ntp spotless:apply
+          diff -ru first-pass src
+          mvn -B -ntp verify

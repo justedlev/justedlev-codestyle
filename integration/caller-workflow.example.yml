@@ -1,0 +1,14 @@
+name: Java style
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    # Replace v1.0.0-rc.2 with the published, reviewed tag or commit SHA.
+    uses: justedlev/java-codestyle/.github/workflows/java-style.yml@v1.0.0-rc.2
+    with:
+      java-version: '21'

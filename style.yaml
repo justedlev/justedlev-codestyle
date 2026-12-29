@@ -1,0 +1,43 @@
+name: Justedlev Java Style
+version: 1.0.0-rc.2
+status: candidate
+source_language: Java 17+
+format_runtime: JDK 21
+format:
+  indentation: 4
+  continuation_indentation: 8
+  maximum_line_length: 120
+  newline: LF
+  encoding: UTF-8
+  braces: end-of-line
+  class_body_edge_blank_lines: 0
+  blank_lines_between_methods: 1
+  blank_lines_between_fields: logical-groups-only
+  blank_line_before_return: required-after-another-statement-in-same-block
+  wrapping: one-item-per-line-when-wrapped
+  closing_parenthesis: separate-line-if-wrapped
+  method_chains: vertical-when-wrapped
+  record_components: one-per-line-when-wrapped
+  enum_constants: always-one-per-line
+  array_initializers:
+    elements: always-one-per-line
+    trailing_comma: required-when-nonempty
+    empty: compact
+  collection_factory_arguments:
+    elements: always-one-per-line
+    empty: compact
+    trailing_comma: forbidden-by-java-syntax
+    enforcement: manual-preserve-line-breaks
+  preserve_intentional_line_breaks: true
+imports:
+  wildcard: forbidden
+  ordering: alphabetical-within-group
+  groups:
+    - other
+    - java-and-javax
+    - static
+conventions:
+  local_variable_inference: prefer-var-when-legal-and-readable
+  abbreviations: allow-when-clear
+  impl_suffix: allowed
+  override_annotation: prefer-last
